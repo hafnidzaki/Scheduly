@@ -42,8 +42,12 @@ class UserBookingController extends Controller
                     'rooms'     => Room::count(),
                     'schedules' => Schedule::count(),
                     'bookings'  => Booking::count(),
-                    'today'     => Booking::whereDate('booking_date', now()->toDateString())->where('status', '!=', 'cancelled')->count(),
+                    'today'     => Booking::whereDate('booking_date', now('Asia/Jakarta')->toDateString())->count(),
                 ],
+                'bookingDates' => Booking::whereNotNull('booking_date')
+                    ->pluck('booking_date')
+                    ->map(fn ($d) => substr((string) $d, 0, 10))
+                    ->values(),
             ]);
         }
 

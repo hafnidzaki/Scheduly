@@ -49,7 +49,7 @@ export default function RoomCard({ room, onSelect }) {
                         </svg>
                     </>
                 ) : (
-                    'Tidak Dapat Dipesan'
+                    'Ruangan Digunakan'
                 )}
             </button>
         </div>
