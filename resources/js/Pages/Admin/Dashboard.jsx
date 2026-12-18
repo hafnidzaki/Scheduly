@@ -2,12 +2,18 @@ import AdminPageHeader from '@/Components/AdminPageHeader';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 
-export default function Dashboard({ stats = {} }) {
+export default function Dashboard({ stats = {}, bookingDates = null }) {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const todayCount = Array.isArray(bookingDates)
+        ? bookingDates.filter((d) => String(d).slice(0, 10) === today).length
+        : (stats.today ?? 0);
+
     const cards = [
         { label: 'Total Ruangan', value: stats.rooms ?? 0 },
         { label: 'Jadwal Kuliah', value: stats.schedules ?? 0 },
         { label: 'Total Peminjaman', value: stats.bookings ?? 0 },
-        { label: 'Peminjaman Hari Ini', value: stats.today ?? 0 },
+        { label: 'Peminjaman Hari Ini', value: todayCount },
     ];
 
     return (
